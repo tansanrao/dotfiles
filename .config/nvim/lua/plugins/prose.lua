@@ -4,7 +4,7 @@ return {
     opts = {
       servers = {
         harper_ls = {
-          filetypes = { "markdown", "typst" },
+          filetypes = { "markdown", "typst", "tex" },
           settings = {
             ["harper-ls"] = {
               linters = { SpellCheck = true },

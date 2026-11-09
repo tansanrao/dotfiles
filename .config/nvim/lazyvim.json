@@ -1,5 +1,6 @@
 {
   "extras": [
+    "lazyvim.plugins.extras.lang.tex",
     "lazyvim.plugins.extras.lang.typst"
   ],
   "install_version": 8,
