@@ -14,20 +14,20 @@ neovim = "aqua:neovim/neovim"
 # Preserve the versions used before migration. Rust continues to use the
 # existing ~/.cargo and ~/.rustup directories, including installed binaries.
 [tools]
-node = "24"
+node = "26"
 pnpm = "12"
-rust = { version = "1.99", profile = "default" }
-fzf = "0.74.4"
+rust = { version = "1.100", profile = "default" }
+fzf = "0.75.0"
 eza = "0.23.5"
 zoxide = "0.10.0"
 typst = "0.15.1"
-ripgrep = "15.2.0"
-uv = "0.12.24"
-neovim = "0.12.6"
+ripgrep = "16.0.0"
+uv = "0.13.10"
+neovim = "0.12.7"
 # LazyVim's parser builds, file search, and Git interface.
-tree-sitter = "0.27.1"
-fd = "10.5.0"
-lazygit = "0.66.2"
+tree-sitter = "0.27.2"
+fd = "10.5.2"
+lazygit = "0.66.3"
 
 # bin/install exposes this checkout as a global conf.d directory module.
 # Sources resolve within that module, including when the checkout is relocated.

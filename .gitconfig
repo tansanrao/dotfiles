@@ -39,3 +39,5 @@
 	st = status
 	br = branch
 	hist = log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
+[url "git@code.twicecooked.software:"]
+	insteadOf = https://code.twicecooked.software/

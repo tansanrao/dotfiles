@@ -1,1 +1,4 @@
 min_version = "2026.10.6"
+
+[tools]
+"aqua:opentofu/opentofu" = "1.13.11"

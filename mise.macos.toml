@@ -25,7 +25,7 @@
 # macOS: both editor and terminal variants, all weights and both widths.
 # Unhinted is the upstream recommendation for macOS/HiDPI displays.
 [tools."github:ahatem/IoskeleyMono"]
-version = "2.1.0"
+version = "2.2.0"
 os = ["macos"]
 asset_pattern = "IoskeleyMono.zip"
 additional_asset_patterns = ["IoskeleyMono-Term.zip"]
@@ -90,4 +90,4 @@ for name in manifest.split(separator: "\n") {
     }
 }
 SWIFT
-'''}
+''' }
