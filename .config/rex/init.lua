@@ -5,5 +5,9 @@
 -- to ~/.local/bin with `cargo install --locked --path . --root ~/.local`.
 -- Papers that vendor fonts (fonts/) need them installed in ~/Library/Fonts,
 -- since rex-typst only loads system fonts.
-require("rex-typst").setup{}
-rex.bind("ctrl+space>t", "typst_toggle")
+-- The symlink is machine-specific and untracked; skip the preview without it.
+local ok, rex_typst = pcall(require, "rex-typst")
+if ok then
+  rex_typst.setup{}
+  rex.bind("ctrl+space>t", "typst_toggle")
+end

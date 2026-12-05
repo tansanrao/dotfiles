@@ -41,3 +41,4 @@ lazygit = "0.66.3"
 "~/.config/zed/settings.json" = { source = ".config/zed/settings.json", mode = "symlink" }
 # Keep plugin specs and lazy-lock.json together; runtime state uses stdpath("data").
 "~/.config/nvim" = { source = ".config/nvim", mode = "symlink" }
+"~/.config/rex" = { source = ".config/rex", mode = "symlink" }

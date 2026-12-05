@@ -21,3 +21,7 @@ mise.*.local.lock
 .config/zed/**/*.mdb
 .config/zed/**/lock.mdb
 .config/zed/**/data.mdb
+
+# Machine-specific links and logs
+.config/rex/rex-typst.lua
+nvim.log
