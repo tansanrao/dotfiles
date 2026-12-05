@@ -25,7 +25,7 @@
 	submoduleSummary = true
 
 [submodule]
-	recurse = true
+	recurse = false
 
 [branch]
 	sort = -committerdate
