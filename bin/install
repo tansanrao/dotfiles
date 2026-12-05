@@ -8,13 +8,15 @@ config_target="${MISE_GLOBAL_CONFIG_FILE:-$config_dir/config.toml}"
 dry_run=false
 # Installation always includes the current platform's declarations.
 export MISE_AUTO_ENV=true
+# Bootstrap declarations (packages, repos, user) require a trusted config.
+export MISE_TRUSTED_CONFIG_PATHS="$repo_root${MISE_TRUSTED_CONFIG_PATHS:+:$MISE_TRUSTED_CONFIG_PATHS}"
 
 case "${1:-}" in
   --dry-run) dry_run=true ;;
   --help|-h)
     echo "Usage: $0 [--dry-run]"
     echo "Set up macOS or Ubuntu packages, tools, shell, and dotfiles using mise."
-    echo "Installs mise 2026.10.6 if missing; an existing mise must be at least that version."
+    echo "Installs mise 2026.12.0 if missing; an existing mise must be at least that version."
     exit 0
     ;;
   "") ;;
@@ -40,7 +42,7 @@ elif [[ -x /usr/local/bin/mise ]]; then
   mise_command=/usr/local/bin/mise
 else
   if [[ "$dry_run" == true ]]; then
-    echo "Would install mise 2026.10.6 into $HOME/.local/bin."
+    echo "Would install mise 2026.12.0 into $HOME/.local/bin."
     echo "Then apply packages, repositories, tools, dotfiles, and the login shell."
     echo "Install mise first to preview individual resources: https://mise.jdx.dev/installing-mise.html"
     exit 0
@@ -59,7 +61,7 @@ else
   mise_installer="$(mktemp)"
   trap 'rm -f -- "$mise_installer"' EXIT
   curl -fsSL https://mise.run -o "$mise_installer"
-  MISE_VERSION=2026.10.6 sh "$mise_installer"
+  MISE_VERSION=2026.12.0 sh "$mise_installer"
   mise_command="$HOME/.local/bin/mise"
 fi
 
@@ -76,10 +78,6 @@ if [[ "$dry_run" == true ]]; then
   echo "Would link: $HOME/.zprofile -> $repo_root/.zprofile (backing up any existing file)"
   exit 0
 fi
-
-# Install system dependencies before tools, and finish both before switching
-# shell startup files. Native declarations make repeated runs safe.
-MISE_GLOBAL_CONFIG_FILE="$config_source" "$mise_command" -C "$repo_root" bootstrap --only packages,repos,tools
 
 link_file() {
   local source="$1"
@@ -130,13 +128,26 @@ link_file() {
   echo "linked: $target -> $source"
 }
 
+# Link mise's own configuration first, so the install below reads the global
+# config through ~/.config/mise and verifies against the committed lockfiles.
+# Shell startup files are switched only after tools are installed.
 link_file "$config_source" "$config_target"
 link_file "$repo_root/.miserc.toml" "$config_dir/miserc.toml"
 link_file "$repo_root" "$config_dir/conf.d/dotfiles"
 # Global modules share lockfiles in the parent config directory.
 link_file "$repo_root/mise.lock" "$config_dir/mise.lock"
 link_file "$repo_root/mise.linux.lock" "$config_dir/mise.linux.lock"
+
+# From here on, run outside the checkout so mise reads it only as the global
+# conf.d module. Run inside it, the checkout is also a project whose lockfile
+# is the same mise.lock, and auto-prune drops the global config's tools from it.
+# Leave MISE_GLOBAL_CONFIG_FILE unset: overriding it stops mise from trusting
+# conf.d modules. The links above make the default resolve to this checkout.
+# Install system dependencies before tools, and finish both before switching
+# shell startup files. Native declarations make repeated runs safe.
+"$mise_command" -C "$HOME" bootstrap --only packages,repos,tools
+
 # Adopt the new login profile with a backup of any installer-generated profile
 # (for example Swiftly's), before mise takes over its ongoing management.
 link_file "$repo_root/.zprofile" "$HOME/.zprofile"
-MISE_GLOBAL_CONFIG_FILE="$config_target" "$mise_command" -C "$repo_root" bootstrap --only dotfiles,user
+"$mise_command" -C "$HOME" bootstrap --only dotfiles,user
