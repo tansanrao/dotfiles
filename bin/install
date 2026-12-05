@@ -74,7 +74,6 @@ if [[ "$dry_run" == true ]]; then
   echo "Would link: $config_dir/miserc.toml -> $repo_root/.miserc.toml"
   echo "Would link: $config_dir/conf.d/dotfiles -> $repo_root"
   echo "Would link: $config_dir/mise.lock -> $repo_root/mise.lock"
-  echo "Would link: $config_dir/mise.linux.lock -> $repo_root/mise.linux.lock"
   echo "Would link: $HOME/.zprofile -> $repo_root/.zprofile (backing up any existing file)"
   exit 0
 fi
@@ -136,7 +135,10 @@ link_file "$repo_root/.miserc.toml" "$config_dir/miserc.toml"
 link_file "$repo_root" "$config_dir/conf.d/dotfiles"
 # Global modules share lockfiles in the parent config directory.
 link_file "$repo_root/mise.lock" "$config_dir/mise.lock"
-link_file "$repo_root/mise.linux.lock" "$config_dir/mise.linux.lock"
+# mise.linux.lock was removed along with Swift; drop the link it left behind.
+if [[ -L "$config_dir/mise.linux.lock" && ! -e "$config_dir/mise.linux.lock" ]]; then
+  rm "$config_dir/mise.linux.lock"
+fi
 
 # From here on, run outside the checkout so mise reads it only as the global
 # conf.d module. Run inside it, the checkout is also a project whose lockfile
