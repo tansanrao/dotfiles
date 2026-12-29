@@ -21,6 +21,7 @@
 "brew-cask:zed" = "latest"
 "brew-cask:rectangle" = "latest"
 "brew-cask:skim" = "latest"
+"brew-cask:utm" = "latest"
 
 # macOS: both editor and terminal variants, all weights and both widths.
 # Unhinted is the upstream recommendation for macOS/HiDPI displays.

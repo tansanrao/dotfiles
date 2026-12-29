@@ -44,6 +44,11 @@
           "paths": [
             "/home/tansanrao/work/5510-hw1-pa"
           ]
+        },
+        {
+          "paths": [
+            "/home/tansanrao/work/whisperfleet"
+          ]
         }
       ]
     },
@@ -71,7 +76,7 @@
     }
   ],
   "buffer_line_height": "comfortable",
-  "diff_view_style": "split",
+  "diff_view_style": "unified",
   "language_models": {
     "openai_compatible": {
       "Virginia Tech": {
